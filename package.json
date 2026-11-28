@@ -8,8 +8,7 @@
     "preview": "npx astro preview",
     "astro": "npx astro",
     "generate-ads": "node scripts/generate-ad-banners.mjs",
-    "verify": "powershell -ExecutionPolicy Bypass -File scripts/verify-all.ps1",
-    "validate-distribution": "node scripts/validate-distribution.js"
+    "verify": "powershell -ExecutionPolicy Bypass -File scripts/verify-all.ps1"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
