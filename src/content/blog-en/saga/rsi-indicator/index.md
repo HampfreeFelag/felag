@@ -34,7 +34,7 @@ In a downtrend, RSI can remain in oversold territory for hours, and in some case
 
 The classic mistake is entering on the first touch of RSI at level 30. In a strong downtrend, RSI can enter oversold territory, bounce, return, and continue falling. Each such cycle creates a false buying opportunity.
 
-In the system, this trap is eliminated through the checking multiple timeframes. RSI on 30m does not work alone — it checks the context set by KC on 1h. If price is already below the Keltner lower boundary on 1h, then RSI < 30 on 30m confirms that momentum is strong enough for position entry. If price is not in KC zone, RSI < 30 is ignored.
+In the system, this trap is eliminated through checking multiple timeframes. RSI on 30m does not work alone — it checks the context set by KC on 1h. If price is already below the Keltner lower boundary on 1h, then RSI < 30 on 30m confirms that momentum is strong enough for position entry. If price is not in KC zone, RSI < 30 is ignored.
 
 ## How It Works in the System
 
