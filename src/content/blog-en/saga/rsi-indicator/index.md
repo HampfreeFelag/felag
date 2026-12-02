@@ -1,6 +1,6 @@
 ---
 title: "RSI: How to Avoid Buying Into Falling Markets"
-description: "Breakdown of the RSI indicator: how Welles Wilder's formula measures momentum strength and why RSI < 30 is a confirmation signal, not a standalone entry trigger."
+description: "Breakdown of the RSI indicator: how Welles Wilder's formula measures momentum strength and why RSI < 30 is a confirmation signal, not standalone entry trigger."
 pubDate: '2026-12-02'
 category: 'compass'
 draft: false

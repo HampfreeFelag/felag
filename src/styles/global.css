@@ -1463,16 +1463,17 @@ a:not(.logo-link):active {
 }
 
 /* Обёртка таблицы: горизонтальный скролл вместо переноса по буквам.
-   Таблица остаётся display: table, поэтому скролл работает корректно. */
+   overflow-y: hidden обрезает углы таблицы по контуру wrapper. */
 .table-wrapper {
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-lg);
   border-radius: var(--radius-md);
-  /* Индикатор доступного скролла: мягкая тень справа, исчезает в конце */
+  /* Barely-visible fade по краям */
   background:
-    linear-gradient(90deg, var(--color-bg) 30%, transparent) left/40px 100% no-repeat local,
-    linear-gradient(270deg, var(--color-bg) 30%, transparent) right/40px 100% no-repeat local;
+    linear-gradient(90deg, var(--color-border) 10%, transparent) left/20px 100% no-repeat local,
+    linear-gradient(270deg, var(--color-border) 10%, transparent) right/20px 100% no-repeat local;
 }
 
 /* Стилизованный горизонтальный скроллбар (WebKit + Firefox) */
@@ -1512,7 +1513,15 @@ a:not(.logo-link):active {
   border: 1px solid var(--color-border);
   padding: var(--space-sm) var(--space-md);
   text-align: left;
-  white-space: nowrap;
+}
+
+/* На десктопе — nowrap, чтобы ячейки не ломались по буквам.
+   На мобильных (<480px) разрешаем перенос — иначе таблица
+   становится слишком широкой и скроллить неудобно. */
+@media (min-width: 480px) {
+  .prose th, .prose td {
+    white-space: nowrap;
+  }
 }
 
 .prose th {
