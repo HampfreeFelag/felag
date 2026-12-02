@@ -1,7 +1,7 @@
 ---
 title: "Vortex Indicator: Entry Trigger on the 5-Minute Timeframe"
-description: "Breakdown of the Vortex indicator: how VI+ and VI- measure directional price flow and why it beats MACD on the 5-minute timeframe in the system systems."
-pubDate: '2026-11-28'
+description: "Breakdown of the Vortex indicator: how VI+ and VI- measure directional price flow and why it beats MACD on the 5-minute timeframe in the system."
+pubDate: '2026-12-02'
 category: 'compass'
 draft: true
 ---
@@ -71,6 +71,11 @@ Why 5 minutes? This is the youngest timeframe in the structure. It is sensitive 
 ## Summary
 
 Vortex is an indicator of directional flow, not volatility or trend strength. On the 5-minute timeframe it serves as the entry trigger: a VI+ and VI- crossing confirms that the higher-timeframe context has materialized into a specific move. This material is educational; crypto investments carry risk.
+
+## Sources
+
+- Etienne Botes and Douglas Siepman, *Technical Analysis of Stocks & Commodities* (2009)
+- Vortex Indicator methodology: [investopedia.com](https://www.investopedia.com/terms/v/vortexindicator.asp)
 
 ## FAQ
 

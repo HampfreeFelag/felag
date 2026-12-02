@@ -1463,13 +1463,14 @@ a:not(.logo-link):active {
 }
 
 /* Обёртка таблицы: горизонтальный скролл вместо переноса по буквам.
-   overflow-y: hidden обрезает углы таблицы по контуру wrapper. */
+   padding-bottom: 1px — таблица не достает до нижнего края wrapper,
+   поэтому border-radius wrapper обрезает острые углы таблицы. */
 .table-wrapper {
   overflow-x: auto;
-  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-lg);
   border-radius: var(--radius-md);
+  padding-bottom: 1px;
   /* Barely-visible fade по краям */
   background:
     linear-gradient(90deg, var(--color-border) 10%, transparent) left/20px 100% no-repeat local,
