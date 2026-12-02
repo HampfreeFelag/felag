@@ -1,14 +1,14 @@
 ---
 title: "RSI: How to Avoid Buying Into Falling Markets"
-description: "Breakdown of the RSI indicator: how Wells Wilder's formula measures momentum strength and why RSI < 30 is a confirmation signal, not a standalone entry trigger."
-pubDate: '2026-11-28'
+description: "Breakdown of the RSI indicator: how Welles Wilder's formula measures momentum strength and why RSI < 30 is a confirmation signal, not a standalone entry trigger."
+pubDate: '2026-12-02'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 The Relative Strength Index (RSI) is one of the most widely used indicators in a trader's toolkit. Its simplicity and visual clarity have made it a de facto standard for measuring momentum. Yet this popularity creates the primary trap: traders interpret values below 30 as buy signals, ignoring the trend context.
 
-In the system, RSI is used not as a standalone signal but as a momentum filter on the 30-minute timeframe. A value below 30 confirms that the downward movement has sufficient strength for opening a position, but does not determine direction — that role belongs to the Keltner Channel on the 1-hour chart.
+In the system, RSI is used not as a standalone signal but as a momentum filter on the 30-minute timeframe. A value below 30 confirms that the downward movement has sufficient strength for opening a position, but does not determine direction — that role belongs to the [Keltner Channel](/en/saga/keltner-channel/) on the 1-hour chart.
 
 ## History and Mathematics
 
@@ -50,12 +50,17 @@ Why 30 minutes? This timeframe sits between 1h (context) and 15m (range filter).
 
 The checking order in the system:
 
-1. **1h KC:** price below lower boundary — context established.
+1. **1h [KC](/en/saga/keltner-channel/):** price below lower boundary — context established.
 2. **30m RSI:** value below 30 — momentum confirmed.
-3. **15m ADX:** value above 20 — trend expressed, range filtered.
+3. **15m [ADX](/en/saga/adx-trend-strength/):** value above 20 — trend expressed, range filtered.
 4. **5m Vortex:** VI+ crosses VI- — entry trigger fires.
 
 Each subsequent step is contingent on the previous one. If KC does not trigger, RSI is ignored. If RSI does not trigger, ADX is not checked. If ADX does not trigger, Vortex is not considered.
+
+## Sources
+
+- Welles Wilder Jr., *New Concepts in Technical Trading Systems* (1978)
+- RSI methodology: [investopedia.com](https://www.investopedia.com/terms/r/rsi.asp)
 
 ## Summary
 

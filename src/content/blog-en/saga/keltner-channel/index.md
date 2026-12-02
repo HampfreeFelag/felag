@@ -1,9 +1,9 @@
 ---
 title: "Keltner Channel: ATR Volatility vs Statistical Deviation"
 description: "Breakdown of the Keltner Channel: how the ATR multiplier forms dynamic boundaries and why it works better than SMA deviation in multi-timeframe entry systems."
-pubDate: '2026-11-28'
+pubDate: '2026-12-02'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 Traders transitioning from moving average-based indicators often confuse the Keltner Channel with Bollinger Bands. Both tools draw three lines around price, both respond to volatility, and both are used to identify overbought and oversold zones. The difference lies in the mathematics.
@@ -34,7 +34,7 @@ Unlike standard deviation in Bollinger Bands, ATR does not quadratically amplify
 
 The key difference lies in reaction to price extremes.
 
-Bollinger Bands are built around a Simple Moving Average (SMA) and use standard deviation. When price moves sharply, standard deviation rises sharply, the bands widen, and price appears inside the channel even after a strong impulse. This creates a false sense of stabilization.
+[Bollinger Bands](/en/saga/bollinger-bands/) are built around a Simple Moving Average (SMA) and use standard deviation. When price moves sharply, standard deviation rises sharply, the bands widen, and price appears inside the channel even after a strong impulse. This creates a false sense of stabilization.
 
 The Keltner Channel reacts to volatility through ATR. Expansion occurs gradually, as wide candles accumulate. This produces two practical effects:
 
@@ -58,11 +58,16 @@ Price closing below the Keltner Channel lower boundary on 1h means the asset is 
 The logic works in conjunction with other indicators in the series:
 
 1. **1h KC:** price below lower boundary — oversold context established.
-2. **30m RSI:** value below 30 — momentum confirmed.
-3. **15m ADX:** value above 20 — trend expressed, range filtered.
+2. **30m [RSI](/en/saga/rsi-indicator/):** value below 30 — momentum confirmed.
+3. **15m [ADX](/en/saga/adx-trend-strength/):** value above 20 — trend expressed, range filtered.
 4. **5m Vortex:** VI+ crosses VI- — entry trigger fires.
 
 The Keltner Channel on 1h is the first and mandatory filter. Without it, the system opens positions in conditions where price has not yet reached anomalous volatility zones, and the risk of entering at impulse peaks increases.
+
+## Sources
+
+- Chester Keltner, *Commodities* / *Futures* magazine, 1980s
+- Keltner Channel methodology: [investopedia.com](https://www.investopedia.com/terms/k/keltnerchannel.asp)
 
 ## Summary
 
