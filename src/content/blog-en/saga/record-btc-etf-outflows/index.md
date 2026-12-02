@@ -3,7 +3,7 @@ title: 'Record $6.2B outflow from spot BTC-ETFs: what it means'
 description: 'Spot Bitcoin ETFs recorded worst month on record with $6.2B outflow. Fund breakdown, major institutional behavior analysis, and historical market context.'
 pubDate: '2026-12-01'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 ## Introduction
@@ -23,7 +23,7 @@ GBTC shows the highest relative pressure — Grayscale's structure has historica
 
 ## Outflow drivers
 
-1. **Macroeconomic uncertainty.** Expectations of a December Fed rate hike created pressure on risk assets. Investors shifted to defensive positioning, reducing exposure to volatile assets.
+1. **Macroeconomic uncertainty.** Uncertainty around the December Fed rate decision created pressure on risk assets. Investors shifted to defensive positioning, reducing exposure to volatile assets.
 
 2. **Seasonal factor.** November is traditionally a weak month for crypto markets. Historically, Q4 shows elevated volatility, and December often closes in the red.
 
@@ -48,11 +48,11 @@ Record ETF outflow is a seller pressure signal, but not an unequivocal bearish i
 
 1. **Institutional demand persists.** The $6.2 billion outflow is rebalancing, not a flight. Combined spot BTC-ETF AUM remains above $200 billion.
 
-2. **Holder structure.** Individual investors comprise ~30% of AUM, institutional ~70%. Outflows primarily come from retail participants.
+2. **Holder structure.** Individual investors comprise a significant portion of AUM, institutional — the majority. Outflows primarily come from retail participants.
 
 3. **Grayscale vs others.** GBTC has been losing share systematically since the premium-to-NAV reduction. The outflow is a structural feature of the fund, not a BTC distrust signal.
 
-4. **ETF flows vs BTC price.** Correlation between daily ETF flows and BTC price is ~0.35 — moderate. Flows follow price, not the other way around.
+4. **ETF flows vs BTC price.** Correlation between daily ETF flows and BTC price is moderate — flows follow price, not the other way around.
 
 ## What to watch next
 
@@ -62,6 +62,11 @@ Record ETF outflow is a seller pressure signal, but not an unequivocal bearish i
 - AUM structure — growth of institutional treasuries (MicroStrategy-like) may offset ETF outflows
 - Regulatory signals — SEC on staked-ETF and spot ETH-ETF
 
+## Sources
+
+- Daily spot BTC-ETF flow data: [Farside Investors](https://farside.co.uk/btc/)
+- Fund parameters, AUM and structure: official issuer pages — BlackRock iShares (IBIT), Fidelity (FBTC), Grayscale (GBTC), ARK 21Shares (ARKB)
+
 ## Summary
 
 The record $6.2 billion outflow from spot BTC-ETFs in November 2026 is a significant event, but not a panic signal. The outflow is systemic, affecting all funds, and primarily driven by macroeconomic factors and seasonality. Institutional demand remains at ~$200 billion AUM. The key question is whether this outflow is a one-time rebalancing episode or the start of a sustained trend.
@@ -69,7 +74,7 @@ The record $6.2 billion outflow from spot BTC-ETFs in November 2026 is a signifi
 ## FAQ
 
 **Is record ETF outflow a bearish signal?**
-Ambiguous. Outflow shows seller pressure but does not determine price direction. The correlation between ETF flows and BTC price is moderate (~0.35). The outflow may be a rebalancing consequence, not a loss of confidence.
+Ambiguous. Outflow shows seller pressure but does not determine price direction. The correlation between ETF flows and BTC price is moderate. The outflow may be a rebalancing consequence, not a loss of confidence.
 
 **Which fund was hit hardest?**
 Relatively — GBTC (Grayscale) with ~$1.8 billion outflow (-4.9% of AUM). Absolutely — IBIT (BlackRock) with ~$2.1 billion. GBTC has historically been vulnerable to outflows due to Grayscale's fund structure.
