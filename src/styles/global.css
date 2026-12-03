@@ -1465,55 +1465,58 @@ a:not(.logo-link):active {
 /* Обёртка таблицы: горизонтальный скролл вместо переноса по буквам.
    padding-bottom: 1px — таблица не достает до нижнего края wrapper,
    поэтому border-radius wrapper обрезает острые углы таблицы. */
-.table-wrapper {
+
+/* Внешний wrapper — горизонтальный скролл */
+.table-scroll {
   overflow-x: auto;
-  overflow-y: visible;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-lg);
+}
+
+/* Внутренний wrapper — обрезка углов + border + background */
+.table-wrapper {
+  width: max-content;
+  min-width: 100%;
   border-radius: var(--radius-md);
-  /* overflow: hidden на wrapper обрезает border-radius у .prose table,
-     поэтому используем overflow-x + clip на inner (см. ниже).
-     Fade по краям для визуального скролла */
-  background:
-    linear-gradient(90deg, var(--color-border) 10%, transparent) left/20px 100% no-repeat local,
-    linear-gradient(270deg, var(--color-border) 10%, transparent) right/20px 100% no-repeat local;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
 }
 
-/* Обрезка нижних углов таблицы через clip.
-   border-bottom у tr:last-child выходит за border-box wrapper,
-   поэтому border-radius на wrapper его не скрывает.
-   clip на wrapper решает проблему без padding-bottom: 1px. */
+/* Таблица — нормальный display: table (наследуется от prose table) */
 .table-wrapper > table {
-  display: block;
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
 }
 
-/* Убираем border-bottom у последней строки — это единственный надёжный
-   способ, не ломающий border-radius при overflow-x: auto. */
+/* Убираем border-bottom у последней строки — чтобы border-radius
+   на .table-wrapper корректно обрезал острые углы */
 .table-wrapper > table tbody tr:last-child td {
   border-bottom: none;
 }
 
 /* Стилизованный горизонтальный скроллбар (WebKit + Firefox) */
-.table-wrapper::-webkit-scrollbar {
+.table-scroll::-webkit-scrollbar {
   height: 8px;
 }
 
-.table-wrapper::-webkit-scrollbar-track {
+.table-scroll::-webkit-scrollbar-track {
   background: var(--color-bg-subtle);
   border-radius: 4px;
 }
 
-.table-wrapper::-webkit-scrollbar-thumb {
+.table-scroll::-webkit-scrollbar-thumb {
   background: var(--color-border);
   border-radius: 4px;
 }
 
-.table-wrapper::-webkit-scrollbar-thumb:hover {
+.table-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--color-accent);
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  .table-wrapper {
+  .table-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) var(--color-bg-subtle);
   }

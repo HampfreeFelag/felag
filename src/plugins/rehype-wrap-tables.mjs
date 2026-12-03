@@ -1,32 +1,54 @@
 /**
- * Wraps every <table> in the article content with a scrollable div wrapper.
+ * Wraps every <table> in the article content with nested scrollable divs.
  *
- * Markdown tables can be wide on mobile, causing horizontal overflow of the viewport.
- * By wrapping each table in a div with overflow-x: auto, we enable horizontal scrolling
- * while keeping the table layout intact (display: table must stay).
+ * Uses recursive walk (not visitParents) because unist-util-visit-parents
+ * does not work in Astro rehype context.
  *
- * Usage: <div class="table-wrapper"><table>...</table></div>
+ * Structure: <div class="table-scroll">
+ *              <div class="table-wrapper">
+ *                <table>...</table>
+ *              </div>
+ *            </div>
  */
-import { visitParents } from 'unist-util-visit-parents';
-
 export function rehypeWrapTables() {
 	return (tree) => {
-		visitParents(tree, 'element', (node, parents) => {
-			if (node.tagName !== 'table' || !node.children?.length) return;
+		walk(tree);
+	};
 
-			const parent = parents[parents.length - 1];
-			const index = parent.children.indexOf(node);
-
-			// Create wrapper div that enables horizontal scroll
-			const wrapper = {
+	function walk(node, parent, index) {
+		// Found a table — wrap it
+		if (node.type === 'element' && node.tagName === 'table' && node.children?.length) {
+			const innerWrapper = {
 				type: 'element',
 				tagName: 'div',
 				properties: { className: ['table-wrapper'] },
 				children: [node],
 			};
 
-			// Replace table with wrapper in parent
-			parent.children[index] = wrapper;
-		});
-	};
+			const outerWrapper = {
+				type: 'element',
+				tagName: 'div',
+				properties: { className: ['table-scroll'] },
+				children: [innerWrapper],
+			};
+
+			// Replace node in parent
+			if (parent) {
+				parent.children[index] = outerWrapper;
+			} else {
+				// Table is direct child of tree (root)
+				tree.children[index] = outerWrapper;
+			}
+			// Don't walk inside the replaced node
+			return;
+		}
+
+		// Recurse into children
+		const children = node.children;
+		if (children?.length) {
+			for (let i = 0; i < children.length; i++) {
+				walk(children[i], node, i);
+			}
+		}
+	}
 }
