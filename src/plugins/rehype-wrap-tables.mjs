@@ -4,9 +4,11 @@
  * Uses recursive walk (not visitParents) because unist-util-visit-parents
  * does not work in Astro rehype context.
  *
- * Structure: <div class="table-scroll">
- *              <div class="table-wrapper">
- *                <table>...</table>
+ * Structure: <div class="table-mask">          ← нескроллящийся wrapper для масок
+ *              <div class="table-scroll">       ← overflow-x: auto
+ *                <div class="table-wrapper">    ← overflow: hidden + border-radius
+ *                  <table>...</table>
+ *                </div>
  *              </div>
  *            </div>
  */
@@ -25,19 +27,27 @@ export function rehypeWrapTables() {
 				children: [node],
 			};
 
-			const outerWrapper = {
+			const scrollWrapper = {
 				type: 'element',
 				tagName: 'div',
 				properties: { className: ['table-scroll'] },
 				children: [innerWrapper],
 			};
 
+			// Outer mask wrapper — нескроллящийся, для градиентных масок
+			const maskWrapper = {
+				type: 'element',
+				tagName: 'div',
+				properties: { className: ['table-mask'] },
+				children: [scrollWrapper],
+			};
+
 			// Replace node in parent
 			if (parent) {
-				parent.children[index] = outerWrapper;
+				parent.children[index] = maskWrapper;
 			} else {
 				// Table is direct child of tree (root)
-				tree.children[index] = outerWrapper;
+				tree.children[index] = maskWrapper;
 			}
 			// Don't walk inside the replaced node
 			return;
