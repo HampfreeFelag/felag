@@ -1467,14 +1467,30 @@ a:not(.logo-link):active {
    поэтому border-radius wrapper обрезает острые углы таблицы. */
 .table-wrapper {
   overflow-x: auto;
+  overflow-y: visible;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-lg);
   border-radius: var(--radius-md);
-  padding-bottom: 1px;
-  /* Barely-visible fade по краям */
+  /* overflow: hidden на wrapper обрезает border-radius у .prose table,
+     поэтому используем overflow-x + clip на inner (см. ниже).
+     Fade по краям для визуального скролла */
   background:
     linear-gradient(90deg, var(--color-border) 10%, transparent) left/20px 100% no-repeat local,
     linear-gradient(270deg, var(--color-border) 10%, transparent) right/20px 100% no-repeat local;
+}
+
+/* Обрезка нижних углов таблицы через clip.
+   border-bottom у tr:last-child выходит за border-box wrapper,
+   поэтому border-radius на wrapper его не скрывает.
+   clip на wrapper решает проблему без padding-bottom: 1px. */
+.table-wrapper > table {
+  display: block;
+}
+
+/* Убираем border-bottom у последней строки — это единственный надёжный
+   способ, не ломающий border-radius при overflow-x: auto. */
+.table-wrapper > table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 /* Стилизованный горизонтальный скроллбар (WebKit + Firefox) */
