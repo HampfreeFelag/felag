@@ -1,7 +1,7 @@
 ---
 draft: false
 title: 'Paper Profit vs Operating Loss: Anatomy of PnL Architecture'
-description: 'The Twenty One Capital pattern: $1.09B unrealized profit and $4.8M loss. How separating Unrealized and Realized PnL saves trading systems.'
+description: 'The Twenty One Capital case: $1.09B unrealized profit against a $4.8M realized loss. Why separating Unrealized and Realized PnL matters for trading systems.'
 pubDate: '2026-11-14'
 category: 'helm'
 ---

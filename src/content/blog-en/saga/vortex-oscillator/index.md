@@ -1,18 +1,18 @@
 ---
 title: "Vortex Indicator: Entry Trigger on the 5-Minute Timeframe"
-description: "Breakdown of the Vortex indicator: how VI+ and VI- measure directional price flow and why it beats MACD on the 5-minute timeframe in the system."
+description: "Breakdown of the Vortex indicator: how VI+ and VI- measure directional price flow and why it beats MACD on the 5-minute timeframe in a multi-timeframe system."
 pubDate: '2026-12-02'
 category: 'compass'
-draft: true
+draft: false
 ---
 
-The Vortex indicator is the youngest tool in the set of indicators examined in this series. While Keltner, Bollinger, RSI, and ADX appeared in the 1970s and 1980s, Vortex was introduced in 2009. Its task is not to measure volatility or trend strength, but to capture the moment when the directional flow of price shifts.
+The Vortex indicator is the youngest tool in the set of indicators examined in this series. While Keltner, Bollinger, RSI, and ADX appeared in the 1970s and 1980s, Vortex was introduced in January 2010. Its task is not to measure volatility or trend strength, but to capture the moment when the directional flow of price shifts.
 
 That is why, in the system, Vortex serves as the entry trigger on the 5-minute timeframe. It does not define context and does not filter ranges — it confirms that previous conditions have materialized into a specific move.
 
 ## History and Mathematics
 
-The Vortex indicator was developed by Etienne Botes and Douglas Siepman and published in 2009 in *Technical Analysis of Stocks & Commodities*. The authors sought a tool that would detect trend reversals earlier than classic oscillators without increasing the number of false signals.
+The Vortex indicator was developed by Etienne Botes and Douglas Siepman and published in January 2010 in *Technical Analysis of Stocks & Commodities*. The authors sought a tool that would detect trend reversals earlier than classic oscillators without increasing the number of false signals.
 
 Vortex mathematics is built on two lines:
 
@@ -74,8 +74,8 @@ Vortex is an indicator of directional flow, not volatility or trend strength. On
 
 ## Sources
 
-- Etienne Botes and Douglas Siepman, *Technical Analysis of Stocks & Commodities* (2009)
-- Vortex Indicator methodology: [investopedia.com](https://www.investopedia.com/terms/v/vortexindicator.asp)
+- Etienne Botes, Douglas Siepman. *The Vortex Indicator* // Technical Analysis of Stocks & Commodities, Vol. 28, No. 1 (January 2010)
+- ChartSchool: [Vortex Indicator — StockCharts.com](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/vortex-indicator)
 
 ## FAQ
 

@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Behind the Scenes of FÉLAG: Architecture, Automation, and Collaboration"
-description: "A look at building an analytics blog: CI/CD setup, automated checks, responsive layout. Open to professional collaborations."
+description: "A look at building an analytics blog from scratch: CI/CD pipeline setup, automated content checks, responsive layout decisions. Open to collaborations."
 pubDate: '2026-11-02'
 category: 'crew'
 ---

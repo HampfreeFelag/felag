@@ -1,6 +1,6 @@
 ---
 title: "While Bots Work: Veles, Automation, and the Logic of Delegation"
-description: "The philosophy of automation in trading, a review of the Veles platform, and reasons why routine work should be delegated to systems with due regard for risks and limitations."
+description: "The philosophy of automation in trading, a review of the Veles platform, and why routine market work should be delegated to systems with regard for risks."
 pubDate: "2026-11-18"
 category: "forge"
 draft: false
