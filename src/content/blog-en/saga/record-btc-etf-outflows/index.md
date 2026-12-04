@@ -2,7 +2,7 @@
 title: 'Record $6.2B outflow from spot BTC-ETFs: what it means'
 description: 'Spot Bitcoin ETFs recorded worst month on record with $6.2B outflow. Fund breakdown, major institutional behavior analysis, and historical market context.'
 pubDate: '2026-12-01'
-category: 'compass'
+category: 'logbook'
 draft: false
 ---
 
