@@ -25,7 +25,7 @@ export default defineConfig({
 		// Для Windows - кэш node_modules в отдельной директории
 		cacheDir: '.vite',
 	},
-		redirects: {
+	redirects: {
 		// --- Редирект старой статьи на новую ---
 		'/ru/saga/argus-trading-system/': '/ru/saga/argus-trading-strategy/',
 		'/en/saga/argus-trading-system/': '/en/saga/argus-trading-strategy/',

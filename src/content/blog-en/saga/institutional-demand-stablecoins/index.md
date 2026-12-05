@@ -30,7 +30,7 @@ Stablecoins are not simply "tokenized dollars." They are an infrastructure layer
 
 **Transaction volume vs market size.** The stablecoin market is valued at approximately $260 billion (USDT ~$140B, USDC ~$70B). But annual transaction volume is $25+ trillion. A 100x difference shows that one dollar circulates multiple times. This is a classic sign of payment infrastructure: money does not "buy" something once, but is used as a means of settlement.
 
-**Role in inter-exchange settlements.** When a fund opens a position on Binance and closes it on Bybit, the price difference must be settled. Previously, this was done through bank transfers -- 1-3 days. Today, the fund transfers USDT to the exchange wallet -- 30 seconds. This allows arbitrageurs and market makers to operate with tighter spreads, improving price quality for all participants.
+**Role in inter-exchange settlements.** When a fund opens a position on one exchange and closes it on another, the price difference must be settled. Previously, this was done through bank transfers -- 1-3 days. Today, the fund transfers USDT to the exchange wallet -- 30 seconds. This allows arbitrageurs and market makers to operate with tighter spreads, improving price quality for all participants.
 
 **Liquidity in DeFi.** USDC and USDT are the foundation of liquidity in decentralized protocols. Stablecoin pools on DEXes provide deep liquidity without margin calls or credit checks. Institutional players use this for hedging, arbitrage, and yield generation on surplus capital.
 
