@@ -2345,7 +2345,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .article-image-wrapper img {
-  max-width: 100%;
+  width: 100%;
   height: auto;
   border-radius: var(--radius-md, 8px);
   transition: filter 0.2s ease;

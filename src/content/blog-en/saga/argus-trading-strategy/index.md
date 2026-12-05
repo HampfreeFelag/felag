@@ -39,7 +39,7 @@ The upper Bollinger and Keltner boundaries form a dual filter. The exit triggers
 
 The dual channel adapts to volatility automatically: during high-volatility impulses the corridor widens, during consolidation it narrows.
 
-![ARGUS 5.3 exit chart: price crossing both Bollinger and Keltner upper channels simultaneously on m1](./assets/argus-exit-dual-channel.png)
+![ARGUS 5.3 exit chart: price crossing both Bollinger and Keltner upper channels simultaneously on m1](./assets/argus-strategy-exit-filters-en.png)
 
 ## Risk Management (40% Reinvestment, 5x Leverage)
 
