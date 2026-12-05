@@ -1,5 +1,5 @@
 ---
-title: "ARGUS 5.3: Assembling a Multi-Timeframe Trading Strategy from Four Indicators"
+title: "ARGUS 5.3: Assembling a Multi-Layered Trading Strategy from Four Indicators"
 description: "ARGUS 5.3 assembly: full entry logic across four timeframes, exit through Keltner and Bollinger channels on m1, risk rules with reinvest share and leverage."
 pubDate: '2026-12-05'
 category: 'forge'
