@@ -171,7 +171,7 @@ if (rawBanner) {
 										`calc(var(--space-md) * ${Math.max(1, heading.depth - 2)})`;
 									return (
 										<li class="toc-item" style={`padding-left: ${paddingLeft}`}>
-											<a href={`#${heading.slug}`}>{heading.text}</a>
+											<a href={`#${heading.slug}`} data-view-transition="false">{heading.text}</a>
 										</li>
 									);
 								})}
@@ -210,7 +210,7 @@ if (rawBanner) {
 								`calc(var(--space-md) * ${Math.max(1, heading.depth - 2)})`;
 							return (
 								<li class="toc-item" style={`padding-left: ${paddingLeft}`}>
-									<a href={`#${heading.slug}`}>{heading.text}</a>
+									<a href={`#${heading.slug}`} data-view-transition="false">{heading.text}</a>
 								</li>
 							);
 						})}

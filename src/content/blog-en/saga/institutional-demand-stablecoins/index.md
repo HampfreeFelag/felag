@@ -56,7 +56,7 @@ Understanding institutional flows through stablecoins provides practical advanta
 
 **Liquidity and spreads.** When USDT issuance volume grows -- this is new capital inflow. When USDC dominates circulation -- this signals institutional presence. Tracking these metrics helps assess overall market sentiment.
 
-**Inter-exchange arbitrage.** Fast stablecoin transfers between exchanges create arbitrage opportunities. The price difference for BTC on Binance and Bybit can reach 0.5% -- and stablecoins make this arbitrage accessible not only to market makers, but to retail traders with sufficient capital.
+**Inter-exchange arbitrage.** Fast stablecoin transfers between exchanges create arbitrage opportunities. The price difference for BTC across exchanges can reach 0.5% -- and stablecoins make this arbitrage accessible not only to market makers, but to retail traders with sufficient capital.
 
 **Stablecoin flow as an indicator.** Growth in total stablecoin market cap often precedes BTC growth. New capital enters stablecoins on exchanges and then converts to Bitcoin and altcoins. This is not a growth guarantee, but the correlation is supported by statistics.
 

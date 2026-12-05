@@ -10,6 +10,8 @@ Each indicator in this series was examined separately: Keltner, Bollinger, RSI, 
 
 ARGUS 5.3 is an MTF system in which each indicator works on its own timeframe and performs exactly one function. Entry is built on four indicators and four timeframes, while exit relies on a combined channel on the 1-minute chart. Below is the full assembly.
 
+This is the first article in the blog to publish full working settings applied on a public account. The trader journal with real testing results is available in ["Why algorithms: from manual trading to systematic trading"](https://felag.online/en/saga/algo-journey/#current-architecture).
+
 ## Full Entry Logic (1h → 30m → 15m → 5m)
 
 Entry logic is sequential. Each next filter is checked only after the previous one is satisfied. This eliminates most false combinations before the trigger.
@@ -37,7 +39,7 @@ The dual channel adapts to volatility automatically: during high-volatility impu
 
 ## Risk Management (40% Reinvestment, 5x Leverage)
 
-Risk management parameters in ARGUS 5.3 are explicit. A 40% reinvestment means that 40% of realized profit is returned to trading capital, while 60% is reserved. 5x leverage sets the ratio of position size to own capital.
+Risk management parameters in ARGUS 5.3 are explicit. A 40% reinvestment means that 40% of realized gains are returned to trading capital, while 60% is reserved. 5x leverage sets the ratio of position size to own capital.
 
 Both parameters require understanding their consequences:
 
