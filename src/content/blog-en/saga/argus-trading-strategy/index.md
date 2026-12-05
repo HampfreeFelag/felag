@@ -23,7 +23,7 @@ Entry logic is sequential. Each next filter is checked only after the previous o
 
 The entry point appears only when all four conditions are met simultaneously. If any link is missing, the signal is ignored. This hierarchy turns a set of separate indicators into a strategy with a clear entry rule.
 
-![ARGUS 5.3 entry logic diagram: four filters across 1h, 30m, 15m, and 5m timeframes](./assets/argus-entry-filters.png)
+![ARGUS 5.3 entry logic diagram: four filters across 1h, 30m, 15m, and 5m timeframes](./assets/argus-start-and-averaging-strategy-filters-en.png)
 
 ## Exit Logic (m1 Keltner + Bollinger)
 
