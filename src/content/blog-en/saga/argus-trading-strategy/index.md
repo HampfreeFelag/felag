@@ -10,7 +10,7 @@ Each indicator in this series was examined separately: Keltner, Bollinger, RSI, 
 
 ARGUS 5.3 is an MTF strategy in which each indicator works on its own timeframe and performs exactly one function. Entry is built on four indicators and four timeframes, while exit relies on a combined channel on the 1-minute chart. Below is the full assembly.
 
-This is the first article in the blog to publish full working settings applied on a public account. The trader journal with real testing results is available in ["Why algorithms: from manual trading to systematic trading"](https://felag.online/en/saga/algo-journey/#current-architecture).
+This is the first article in the blog to publish full working settings applied on a public account. The trader journal with real testing results is available in ["Why algorithms: from manual trading to systematic trading"](/en/saga/algo-journey/#current-architecture).
 
 ## Full Entry Logic (1h → 30m → 15m → 5m)
 
