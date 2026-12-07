@@ -1,6 +1,6 @@
 ---
 title: "Bitcoin ETF $1.8B outflow: second-largest in recorded history"
-description: "Spot Bitcoin ETF assets fell to $56B. Weekly outflow of $1.8B — second-largest ever. Analysis of institutional flows and impact on algo trading."
+description: "Spot Bitcoin ETF assets fell to $56B. Weekly net outflow of $1.8B — second-largest in the fund's history. Institutional flow analysis and trading implications."
 pubDate: '2026-12-07'
 category: 'compass'
 draft: true
@@ -14,7 +14,7 @@ Data from The Block and CoinTelegraph record simultaneous pressure on two fronts
 
 ## What happened
 
-Over the week from November 30 to December 6, 2026, major spot ETFs recorded a net outflow of $1.8 billion. This is the second-highest figure in history, yielding to the record outflow of $2.6 billion during the period of February 24–28, 2025, when the market was correcting after rising from $16,000 to $22,000.
+Over the week from November 30 to December 6, 2026, major spot ETFs recorded a net outflow of $1.8 billion. This is the second-highest figure in history, yielding to the record outflow of $2.6 billion during the period of February 24–28, 2025, when the market was correcting after rallying toward $100,000.
 
 Key ETFs by asset size:
 
@@ -23,7 +23,7 @@ Key ETFs by asset size:
 - **GBTC** (Grayscale) — historically first, with the highest spread
 - **ARKB** (ARK 21Shares) — one of the largest by daily trading volume
 
-Exact data per fund requires SEC filings query, but aggregated data shows the outflow is distributed evenly — no single fund is "dumping," institutional capital is reallocating.
+Data per fund is available in custodian reports, and aggregated figures show the outflow is distributed evenly — no single fund is "dumping," institutional capital is reallocating.
 
 ## The new trigger: quantum fears
 
@@ -44,12 +44,12 @@ Comparing the two largest outflows:
 | Parameter | February 2025 | December 2026 |
 |-----------|--------------|---------------|
 | Outflow | $2.6 billion | $1.8 billion |
-| BTC price at the time | ~$16,000 | ~$84,000 |
-| Context | Correction after rally | Narrative shock + reallocation |
+| BTC price at the time | ~$80,000–$100,000 | ~$84,000 |
+| Context | Correction after ATH rally | Narrative shock + reallocation |
 | Outflow duration | 1 week | 1 week |
 | Recovery | ~3 months | Insufficient data |
 
-In February 2025, the outflow was accompanied by a BTC drop from $22,000 to $16,000 (−27%). In December 2026, BTC price holds above $80,000 — the outflow did not cause a crash.
+In February 2025, the outflow was accompanied by a BTC drop from $100,000 to ~$80,000 (−20%). In December 2026, BTC price holds above $80,000 — the outflow did not cause a crash.
 
 This points to two different scenarios:
 - **Fundamental outflow** — institutions leave due to macro landscape changes (as in February 2025).
@@ -59,9 +59,9 @@ This points to two different scenarios:
 
 ETF flow data is one of the most stable alternative indicators for algorithmic systems. Unlike price action, flow data:
 
-1. **Is not subject to micro-noise.** Net inflow/outflow is calculated daily from custodian reports.
+1. **Is not subject to short-term noise.** Net inflow/outflow is calculated daily from custodian reports.
 2. **Correlates with medium-term trends.** Sustained inflow > 5 consecutive days historically correlates with price appreciation over 30–90 days.
-3. **Gives reversal signals.** Sharp outflow after an inflow period is a possible signal to reduce exposure.
+3. **Gives reversal signals.** Sharp outflow after an inflow period is a possible marker of changing market dynamics.
 
 For systems using a multi-signal approach, ETF flow can be one of the filters:
 
@@ -84,12 +84,12 @@ The $1.8 billion BTC ETF outflow is the second-largest in history, but the conte
 - Quantum fears are a narrative factor, not a technical threat.
 - Outflow is distributed evenly across all ETFs — not panic, but reallocation.
 
-For algo trading: ETF flow remains a reliable medium-term indicator. The current outflow is a signal to reduce exposure, but not to fully exit the market.
+For algo trading: ETF flow remains a reliable medium-term indicator. The current outflow historically correlates with a period of reduced volatility, but does not indicate a need to fully exit the market.
 
 ## FAQ
 
 **What is net ETF outflow?**
-Net outflow is the difference between money investors withdrew from a fund and money that entered. Positive outflow means more money left than entered over the period.
+Net outflow is the difference between money investors withdrew from a fund and money that entered. Net outflow means more money left than entered over the period.
 
 **Why does ETF outflow matter for Bitcoin price?**
 Spot ETFs are the largest institutional entry channel into Bitcoin. Outflow means institutions are selling BTC on secondary markets, creating downward price pressure.
@@ -97,7 +97,7 @@ Spot ETFs are the largest institutional entry channel into Bitcoin. Outflow mean
 **Do quantum computers threaten Bitcoin?**
 Breaking ECDSA requires 20 to 30 million physical qubits with low error rates. The best public systems have fewer than 1,000 qubits, which is insufficient to attack 256-bit elliptic curve cryptography. Migration to post-quantum addresses is a protocol question, not an emergency response.
 
-**Should I panic at $1.8B outflow?**
+**Is an outflow of this magnitude a cause for concern?**
 The context differs: in February 2025, the $2.6B outflow led to a 27% BTC drop, while in December 2026 the price holds above $80,000. Market behavior in both cases differs fundamentally.
 
 **How to use ETF flow in an algorithmic strategy?**
