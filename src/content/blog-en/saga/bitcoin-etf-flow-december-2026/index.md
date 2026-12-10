@@ -3,7 +3,7 @@ title: "Bitcoin ETF $1.8B outflow: second-largest in recorded history"
 description: "Spot Bitcoin ETF assets fell to $56B. Weekly net outflow of $1.8B — second-largest in the fund's history. Institutional flow analysis and trading implications."
 pubDate: '2026-12-10'
 category: 'compass'
-draft: true
+draft: false
 ---
 
 ## Institutional investors pull capital
