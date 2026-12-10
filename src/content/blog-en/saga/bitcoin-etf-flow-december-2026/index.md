@@ -52,8 +52,8 @@ Comparing the two largest outflows:
 In February 2025, the outflow was accompanied by a BTC drop from $100,000 to ~$80,000 (−20%). In December 2026, BTC price holds above $80,000 — the outflow did not cause a crash.
 
 This points to two different scenarios:
-- **Fundamental outflow** — institutions leave due to macro landscape changes (as in February 2025).
-- **Tactical reallocation** — institutions take profits or shift capital between assets without fully exiting the market.
+- **Fundamental outflow** — institutional investors leave due to macro landscape changes (as in February 2025).
+- **Tactical reallocation** — large holders take profits or shift capital between assets without fully exiting the market.
 
 ## What this means for algo trading
 
@@ -96,7 +96,7 @@ For algo trading: ETF flow remains a reliable medium-term indicator. The current
 Net outflow is the difference between money investors withdrew from a fund and money that entered. Net outflow means more money left than entered over the period.
 
 **Why does ETF outflow matter for Bitcoin price?**
-Spot ETFs are the largest institutional entry channel into Bitcoin. Outflow means institutions are selling BTC on secondary markets, creating downward price pressure.
+Spot ETFs are the largest institutional entry channel into Bitcoin. Outflow means large holders are selling BTC on secondary markets, creating downward price pressure.
 
 **Do quantum computers threaten Bitcoin?**
 Breaking ECDSA requires 20 to 30 million physical qubits with low error rates. The best public systems have fewer than 1,000 qubits, which is insufficient to attack 256-bit elliptic curve cryptography. Migration to post-quantum addresses is a protocol question, not an emergency response.
