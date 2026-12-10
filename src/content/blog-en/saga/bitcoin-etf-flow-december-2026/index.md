@@ -32,7 +32,7 @@ Alongside financial factors, the market reacted to the narrative about quantum c
 Factual verification:
 
 1. **ECDSA is not broken.** No public quantum computer has enough qubits to attack 256-bit elliptic curve cryptography. Estimate: 20 to 30 million physical qubits with low error rates are needed.
-2. **Bitcoin already has post-quantum protection.** SegWit addresses (P2WPKH, P2WSH) use 256-bit SHA-256, which is quantum-resistant. ECDSA is only used for signing transactions, not for holding funds.
+2. **Bitcoin does not yet have post-quantum protection, but there is a partial buffer.** An address is a hash of the public key (SHA-256 and RIPEMD-160), so the public key itself stays hidden until the coins are spent. For unspent outputs a quantum attack on ECDSA is much harder. However, spending coins still requires an ECDSA signature, so full protection is a matter of a future protocol upgrade, not the network's current state.
 3. **Migration to post-quantum addresses is a protocol question, not a panic.** If a real threat emerges, the network will switch to new address types via soft fork.
 
 **Conclusion:** quantum fears are a narrative factor, not a technical threat. They influence sentiment but not Bitcoin's technical architecture.
@@ -77,6 +77,10 @@ etf_flow_z = (weekly_flow - mean_30d) / std_30d
 
 At z-score < −1.5 (strong outflow) — signal reduced by 20%. At z-score > +1.5 (strong inflow) — signal increased by 15%.
 
+## Risks
+
+Spot Bitcoin ETFs are exposed to bitcoin price volatility and to regulatory risk tied to SEC and Fed policy. Investing in cryptocurrencies and related instruments carries the risk of partial or total loss of capital. Past performance does not guarantee future results.
+
 ## Summary
 
 The $1.8 billion BTC ETF outflow is the second-largest in history, but the context differs from February 2025:
@@ -98,7 +102,7 @@ Spot ETFs are the largest institutional entry channel into Bitcoin. Outflow mean
 Breaking ECDSA requires 20 to 30 million physical qubits with low error rates. The best public systems have fewer than 1,000 qubits, which is insufficient to attack 256-bit elliptic curve cryptography. Migration to post-quantum addresses is a protocol question, not an emergency response.
 
 **Is an outflow of this magnitude a cause for concern?**
-The context differs: in February 2025, the $2.6B outflow led to a 27% BTC drop, while in December 2026 the price holds above $80,000. Market behavior in both cases differs fundamentally.
+The context differs: in February 2025, the $2.6B outflow led to a 20% BTC drop, while in December 2026 the price holds above $80,000. Market behavior in both cases differs fundamentally.
 
 **How to use ETF flow in an algorithmic strategy?**
 Normalize weekly flow as a z-score from a 30-day mean. Use it as one filter in a multi-signal system, not as a standalone signal.
