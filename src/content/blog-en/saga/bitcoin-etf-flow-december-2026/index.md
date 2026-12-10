@@ -6,7 +6,7 @@ category: 'compass'
 draft: true
 ---
 
-## Institutions pull capital
+## Institutional investors pull capital
 
 Spot Bitcoin ETF assets in the US dropped to $56 billion, with weekly net outflow reaching $1.8 billion — the second-highest figure in fund history, trailing only the $2.6 billion outflow during the last week of February 2025.
 
