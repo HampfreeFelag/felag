@@ -1454,6 +1454,41 @@ a:not(.logo-link):active {
   padding: 0;
 }
 
+/* Стилизация горизонтального скроллбара у блоков кода и формул.
+   Без этого правила overflow-x: auto из .prose pre отдаёт скроллбар
+   на отрисовку системе — получается серый дефолтный полосой, который
+   выбивается из оформления. Таблицы такой проблемы не имеют, потому что
+   обёрнуты в .table-scroll со своими стилями скроллбара (см. ниже).
+
+   Цвета задаются явно (rgba поверх тёмного фона), а не через переменные
+   темы: Shiki всегда рендерит <pre> с фоном github-dark #24292e, поэтому
+   в светлой теме var(--color-bg-subtle) дал бы светлый трек на тёмном фоне. */
+.prose pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.prose pre::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.prose pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+}
+
+.prose pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+/* Firefox: стандартные свойства вместо псевдоэлементов */
+@supports not selector(::-webkit-scrollbar) {
+  .prose pre {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) rgba(255, 255, 255, 0.05);
+  }
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
