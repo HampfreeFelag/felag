@@ -31,6 +31,21 @@ function mask(value) {
   return `${value.slice(0, 12)}…(${value.length} симв.)`;
 }
 
+/**
+ * Отсев заглушек из документации: `ghp_xxxx…`, `github_pat_000…`,
+ * `your_token_here`, `placeholder`. Настоящий токен случайный —
+ * у него много различных символов.
+ */
+function isPlaceholder(value) {
+  // Официальные примеры из документации: AKIAIOSFODNN7EXAMPLE, your_token_here…
+  if (/EXAMPLE|example|PLACEHOLDER|placeholder|your_|YOUR_/.test(value)) return true;
+
+  const body = value.replace(/^(gh[pousr]_|github_pat_)/i, '');
+  if (new Set(body).size <= 3) return true;
+  return /^(x{8,}|X{8,}|0{8,}|your|YOUR|[Pp]laceholder|[Ee]xample)/.test(body);
+}
+
+
 function stagedDiff() {
   return execFileSync('git', ['diff', '--cached', '-U0', '--', ':!.gitignore'], {
     encoding: 'utf8',
@@ -67,7 +82,9 @@ function scanDiff(text) {
       const body = line.slice(1);
       for (const { name, re } of PATTERNS) {
         const hit = body.match(re);
-        if (hit) findings.push({ name, file, line: lineNo, sample: mask(hit[0]) });
+        if (hit && !isPlaceholder(hit[0])) {
+          findings.push({ name, file, line: lineNo, sample: mask(hit[0]) });
+        }
       }
     }
   }
@@ -98,7 +115,9 @@ function scanFiles(files) {
     text.split(/\r?\n/).forEach((body, idx) => {
       for (const { name, re } of PATTERNS) {
         const hit = body.match(re);
-        if (hit) findings.push({ name, file, line: idx + 1, sample: mask(hit[0]) });
+        if (hit && !isPlaceholder(hit[0])) {
+          findings.push({ name, file, line: idx + 1, sample: mask(hit[0]) });
+        }
       }
     });
   }
