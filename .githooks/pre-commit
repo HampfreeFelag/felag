@@ -1,0 +1,175 @@
+#!/bin/sh
+# =============================================================================
+# PRE-COMMIT HOOK — PUBLIC REPO (Felag Blog)
+# 11 проверок, блокирует коммит при нарушении
+# Текстовая визуализация, без эмодзи
+#
+# Установка (один раз на клоне):
+#   git config core.hooksPath .githooks
+#   (или npm install — сработает скрипт "prepare")
+# =============================================================================
+
+export LESSCHARSET=utf-8
+export GIT_TERMINAL_PROMPT=0
+
+echo "[SECURITY] Pre-commit check (public repo)..."
+echo "=================================================="
+VIOLATIONS=0
+
+# --- 1/11: Секреты и API ключи ---
+echo "[1/11] Secrets and API keys..."
+if git diff --cached -- ':!.gitignore' ':!*.md' ':!scripts/*' ':!.githooks/*' | grep -iE "(password\s*=|secret\s*=|token\s*=|api_key\s*=|apikey\s*=|private_key\s*=|privatekey\s*=|credential\s*=|auth\s*=|\"password\":|\"secret\":|\"token\":|API_KEY=|SECRET_KEY=|PASSWORD=|TOKEN=)" | grep -vE "(Get-Content|fs\.readFileSync|Bearer\s+\$token|Bearer\s+token|#.*token|#.*password|#.*secret|\$token\s*=\s*\(|tokenFile|\.github-token|Read-Host.*token|Read-Host.*Token)" > /dev/null 2>&1; then
+    echo "   FAIL: Potential secrets detected!"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 2/11: Приватные документы ---
+echo "[2/11] Private documents..."
+FORBIDDEN_PATTERNS="AUDIT|STRATEGY|PLAN|TAXONOMY|CONTENT_MONITORING|REPOSITORY_VISIBILITY|PUBLIC_REPO_SECURITY|OPTIMIZATION_STATUS|OPTIMIZATION_GUIDELINES|REPO_SYNC|IMAGES_REQUIRED|analysys_and_optimization|SECRET|CONFIDENTIAL|PRIVATE"
+BLOCKED_FILES=$(git diff --cached --name-only | grep -v "^src/content/" | grep -v "^scripts/" | grep -v "^docs/agent-rules/" | grep -v "^.githooks/" | grep -iE "$FORBIDDEN_PATTERNS" || true)
+if [ -n "$BLOCKED_FILES" ]; then
+    echo "   FAIL: Private repo files detected:"
+    echo "$BLOCKED_FILES" | while read -r file; do echo "      - $file"; done
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 3/11: .env файлы ---
+echo "[3/11] .env files..."
+if git diff --cached --name-only | grep -E "\.env$|\.env\." > /dev/null 2>&1; then
+    echo "   FAIL: .env files detected!"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 4/11: secrets/ папка ---
+echo "[4/11] secrets/ folder..."
+SECRETS_FILES=$(git diff --cached --name-only | grep -iE "^secrets/|/secrets/" || true)
+if [ -n "$SECRETS_FILES" ]; then
+    echo "   FAIL: secrets/ files detected!"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 5/11: AI-инструкции (.ai-rules, .cursorrules) ---
+echo "[5/11] AI instruction files..."
+AI_RULES_FILES=$(git diff --cached --name-only | grep -iE "\.ai-rules|\.cursorrules" || true)
+if [ -n "$AI_RULES_FILES" ]; then
+    echo "   FAIL: AI instruction files detected!"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 6/11: Форматы токенов ---
+echo "[6/11] Token formats..."
+TOKEN_HITS=$(git diff --cached -- ':!.gitignore' ':!.githooks/*' | grep -iE "gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|PRIVATE KEY-----.*[A-Za-z0-9+/=]{40,}" || true)
+if [ -n "$TOKEN_HITS" ]; then
+    echo "   FAIL: Token/key format detected!"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 7/11: RF законодательство ---
+echo "[7/11] RF legislation compliance..."
+LEGACY_LIST=".git/legal-legacy.txt"
+[ -f "$LEGACY_LIST" ] || LEGACY_LIST=/dev/null
+EXCHANGE_PAT='bybit\.com|bitget\.com|bingxdao|bingx\.com|binance\.com|okx\.com|veles\.finance|finbazar'
+WALLET_PAT='0x[a-fA-F0-9]{40}'
+LEGAL_HITS=""
+for f in $(git diff --cached --name-only --diff-filter=ACM | grep -E '^src/content/|^src/config/ad-banners\.ts$|^src/pages/'); do
+    grep -qF "$f" "$LEGACY_LIST" 2>/dev/null && continue
+    HITS=$(grep -inE "$EXCHANGE_PAT|$WALLET_PAT" "$f" 2>/dev/null | head -3)
+    if [ -n "$HITS" ]; then
+        LEGAL_HITS="$LEGAL_HITS
+   --- $f ---
+$HITS"
+    fi
+done
+if [ -n "$LEGAL_HITS" ]; then
+    echo "   FAIL: Objects prohibited for publication in RF!"
+    echo "$LEGAL_HITS"
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 8/11: UTF-8 кодировка ---
+echo "[8/11] UTF-8 encoding..."
+_ENC_TMP=$(mktemp)
+git diff --cached --name-only --diff-filter=ACM | grep -E '\.(md|json|ts|tsx|js|jsx|astro|mjs|cjs|css|html|yaml|yml|toml|sh|ps1|py|env)$' | while read -r file; do
+    BOM=$(od -A n -t x1 -N 2 "$file" 2>/dev/null | tr -d ' ')
+    if [ "$BOM" = "fffe" ]; then
+        echo "$file" >> "$_ENC_TMP"
+    fi
+done
+_ENC_BAD=$(cat "$_ENC_TMP" 2>/dev/null)
+rm -f "$_ENC_TMP"
+if [ -n "$_ENC_BAD" ]; then
+    echo "   FAIL: Wrong encoding (CP1251 / UTF-16 LE BOM):"
+    echo "$_ENC_BAD" | while read -r file; do echo "      - $file"; done
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 9/11: Translation placeholder ---
+echo "[9/11] Translation placeholder..."
+if git diff --cached --name-only --diff-filter=ACM | grep -q '^src/content/'; then
+    if git diff --cached -- 'src/content/*' | grep -q "Content will be translated here"; then
+        echo "   FAIL: Translation placeholder found"
+        VIOLATIONS=$((VIOLATIONS + 1))
+    else
+        echo "   OK"
+    fi
+else
+    echo "   OK"
+fi
+
+# --- 10/11: Апострофы в YAML frontmatter ---
+echo "[10/11] YAML apostrophes..."
+YAML_APOSTROPHE=$(git diff --cached --name-only -- '*.md' | while read -r file; do
+    if grep -E "(title|description):\s*'.*'.*[A-Za-z]'[A-Za-z]" "$file" 2>/dev/null; then
+        echo "$file"
+    fi
+done)
+if [ -n "$YAML_APOSTROPHE" ]; then
+    echo "   FAIL: Apostrophes in single-quoted YAML:"
+    echo "$YAML_APOSTROPHE" | while read -r file; do echo "      - $file"; done
+    VIOLATIONS=$((VIOLATIONS + 1))
+else
+    echo "   OK"
+fi
+
+# --- 11/11: Сканер форматов секретов (AWS, Slack, Google, Telegram, JWT) ---
+echo "[11/11] Secret scanner..."
+if command -v node >/dev/null 2>&1 && [ -f "scripts/pre-commit-check.mjs" ]; then
+    if node scripts/pre-commit-check.mjs; then
+        echo "   OK"
+    else
+        echo "   FAIL: Secret scanner detected an issue"
+        VIOLATIONS=$((VIOLATIONS + 1))
+    fi
+else
+    echo "   SKIP (node or scripts/pre-commit-check.mjs not found)"
+fi
+
+# --- ИТОГ ---
+echo "=================================================="
+if [ $VIOLATIONS -gt 0 ]; then
+    echo "FAILED! ($VIOLATIONS violation(s))"
+    echo "Private files belong in the private repo (HampfreeBlog-Private)."
+    echo ""
+    echo "Encoding fix: use Python for file writes (UTF-8 default):"
+    echo "  python -c \"import sys; open(sys.argv[1],'w',encoding='utf-8').write(sys.argv[2])\" <file> '<content>'"
+    exit 1
+else
+    echo "PASSED! All files safe for public repo."
+    exit 0
+fi

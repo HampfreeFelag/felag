@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "npx astro dev",
     "build": "node scripts/validate-lang.mjs && astro build",
     "preview": "npx astro preview",
